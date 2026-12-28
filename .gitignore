@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.demo.json*
+*.tsbuildinfo
+public/uploads/
+generated_images/
+.vercel/
+next-env.d.ts
+.demo-stats.json
