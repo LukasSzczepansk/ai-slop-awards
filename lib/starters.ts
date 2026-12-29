@@ -12,6 +12,61 @@ export const collection = [
   ["wymowka", 12, 0],
   ["startup-generator", 14, 6],
 ] as const;
+// Pierwsze wyzwania sezonu. Dodawane raz; potem można je edytować w panelu.
+const challenges = [
+  {
+    id: "rozgrzewka",
+    name: "Rozgrzewka: AI tam, gdzie go nie potrzeba",
+    desc: "Projekty studyjne na start. Wybierz ten, którego świat potrzebował najmniej.",
+    rules:
+      "Zgłoszenia przygotowało AI Slop Studio. Głosować może każdy zalogowany.",
+    image: "/art/4.svg",
+    from: Date.parse("2026-12-20T00:00:00+01:00"),
+    until: Date.parse("2026-12-29T00:00:00+01:00"),
+    end: Date.parse("2027-01-12T00:00:00+01:00"),
+    limit: 1,
+    closed: false,
+  },
+  {
+    id: "najgorszy-kalkulator",
+    name: "Najgorszy kalkulator świata",
+    desc: "Utrudnij światu proste obliczenia. Im dłuższa droga do 2 + 2, tym lepiej.",
+    rules:
+      "Jeden autorski projekt na osobę. Dołącz działające demo i opisz wykorzystanie AI.",
+    image: "/art/5.svg",
+    from: Date.parse("2026-12-29T00:00:00+01:00"),
+    until: Date.parse("2027-01-19T00:00:00+01:00"),
+    end: Date.parse("2027-01-31T00:00:00+01:00"),
+    limit: 1,
+    closed: false,
+  },
+  {
+    id: "jedyny-przycisk",
+    name: "Jedyny przycisk",
+    desc: "Zmieść całą aplikację w jednym przycisku. Drugi przycisk to już korporacja.",
+    rules:
+      "Jeden autorski projekt na osobę. Dołącz działające demo i opisz wykorzystanie AI.",
+    image: "/art/11.svg",
+    from: Date.parse("2027-02-01T00:00:00+01:00"),
+    until: Date.parse("2027-02-15T00:00:00+01:00"),
+    end: Date.parse("2027-02-22T00:00:00+01:00"),
+    limit: 1,
+    closed: false,
+  },
+  {
+    id: "subskrypcja-wszystkiego",
+    name: "Subskrypcja wszystkiego",
+    desc: "Wymyśl najbardziej absurdalny fikcyjny abonament. Bez prawdziwych płatności.",
+    rules: "Jeden autorski projekt na osobę. Płatności mogą być tylko udawane.",
+    image: "/art/0.svg",
+    from: Date.parse("2027-03-01T00:00:00+01:00"),
+    until: Date.parse("2027-03-15T00:00:00+01:00"),
+    end: Date.parse("2027-03-22T00:00:00+01:00"),
+    limit: 1,
+    closed: false,
+  },
+];
+const warmup = ["ziemniak-pro", "czy-pada", "human-gpt", "kursor-fitness"];
 export function prepare(s: State, local: boolean) {
   s.notes ??= []; // starsze pliki .demo.json
   if (!local && !s.users.some((u) => u.id === "studio"))
@@ -55,5 +110,14 @@ export function prepare(s: State, local: boolean) {
         prompt: "",
       });
   });
+  if (!local && !s.challenges.some((c) => c.id === "rozgrzewka")) {
+    for (const c of challenges)
+      if (!s.challenges.some((x) => x.id === c.id)) s.challenges.push({ ...c });
+    for (const p of s.projects) {
+      if (warmup.includes(p.id) && !p.challenge) p.challenge = "rozgrzewka";
+    }
+    const pick = s.projects.find((p) => p.id === "kalkulator-premium");
+    if (pick && !s.projects.some((p) => p.featured)) pick.featured = true;
+  }
   return s;
 }

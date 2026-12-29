@@ -72,6 +72,19 @@ test("Dziesięć projektów bez głosów w nowej bazie", () => {
   assert.equal(s.awards.length, 0);
   assert.equal(new Set(collection.map((x) => x[0])).size, 10);
 });
+test("Wyzwania startowe dodają się raz", () => {
+  const s = prepare(empty(), false);
+  const now = Date.parse("2026-12-30T12:00:00+01:00");
+  assert.deepEqual(
+    s.challenges.map((c) => phase(c, now)),
+    ["Głosowanie", "Przyjmowanie zgłoszeń", "Nadchodzące", "Nadchodzące"],
+  );
+  assert.equal(s.projects.filter((p) => p.challenge).length, 4);
+  s.challenges[0].name = "Zmienione w panelu";
+  prepare(s, false);
+  assert.equal(s.challenges.length, 4);
+  assert.equal(s.challenges[0].name, "Zmienione w panelu");
+});
 import {
   guardVote,
   suspects,
