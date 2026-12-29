@@ -59,7 +59,16 @@ export async function generateMetadata({ params }: Props) {
   const path = "/" + ((await params).path || []).join("/");
   const images = p
     ? [{ url: "/og/" + p.id, width: 1200, height: 630, alt: p.name }]
-    : [{ url: "/prize.webp", alt: "Złota statuetka AI Slop Awards" }];
+    : [
+        {
+          url: "/og.jpg",
+          width: 1200,
+          height: 630,
+          alt: "AI Slop Awards: Nikt o to nie prosił. Ktoś to stworzył.",
+        },
+      ];
+  const shared =
+    path === "/" ? "AI Slop Awards: głosuj na najgorszy AI slop" : title;
   const index =
     canIndex && !!(p || w || by || (!id && Object.hasOwn(desc, route)));
   return {
@@ -68,7 +77,7 @@ export async function generateMetadata({ params }: Props) {
     description,
     alternates: { canonical: path },
     openGraph: {
-      title,
+      title: shared,
       description,
       images,
       url: path,
@@ -76,7 +85,12 @@ export async function generateMetadata({ params }: Props) {
       siteName: "AI Slop Awards",
       locale: "pl_PL",
     },
-    twitter: { card: "summary_large_image", title, description, images },
+    twitter: {
+      card: "summary_large_image",
+      title: shared,
+      description,
+      images,
+    },
     robots: { index, follow: true },
   };
 }
