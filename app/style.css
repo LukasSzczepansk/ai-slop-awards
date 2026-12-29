@@ -1390,3 +1390,38 @@ canvas {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Zgoda na statystyki */
+.consent {
+  position: fixed;
+  z-index: 60;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 430px;
+  padding: 18px;
+  background: #19181b;
+  border: 1px solid #edc47755;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px #000a;
+  font-size: 14px;
+}
+.consent p {
+  margin: 0 0 14px;
+}
+.consent a {
+  color: var(--g);
+}
+.consent div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+footer button.cookies {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

@@ -5,7 +5,7 @@ export const operator = {
   address: "ul. Hetmańska 16, Rzeszów, Polska",
   email: "slangtest.contact@gmail.com",
 };
-const since = "28 grudnia 2026";
+const since = "29 grudnia 2026";
 
 // Każdy punkt: tytuł, akapity, a tablica w środku to lista.
 type Section = [string, ...(string | string[])[]];
@@ -84,7 +84,8 @@ const privacy: Section[] = [
       "treści: projekty, linki, opisy, prompty, grafiki, głosy i zgłoszenia naruszeń;",
       "powiadomienia w serwisie oraz dziennik działań potrzebny do moderacji;",
       "bezpieczeństwo: skrót adresu IP obliczony z tajnym kluczem, zapisywany przy głosie, oraz liczniki limitów. Dostawca hostingu może też prowadzić logi techniczne z adresem IP;",
-      "statystyki: dzienne liczby wyświetleń i kliknięć projektów, bez danych o odwiedzających.",
+      "statystyki: dzienne liczby wyświetleń i kliknięć projektów, bez danych o odwiedzających;",
+      "analityka, tylko za zgodą: Google Analytics zbiera identyfikator z ciasteczka, odwiedzane strony, źródło wejścia, informacje o urządzeniu i przybliżoną lokalizację.",
     ],
   ],
   [
@@ -92,6 +93,7 @@ const privacy: Section[] = [
     [
       "prowadzenie konta i konkursu – wykonanie umowy (art. 6 ust. 1 lit. b RODO);",
       "bezpieczeństwo, moderacja, wykrywanie sztucznych głosów, statystyki dla autorów i archiwum nagród – uzasadniony interes (art. 6 ust. 1 lit. f RODO);",
+      "analiza odwiedzin przez Google Analytics – Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą możesz wycofać w każdej chwili;",
       "obowiązki wynikające z przepisów – obowiązek prawny (art. 6 ust. 1 lit. c RODO).",
     ],
     "Podanie danych jest dobrowolne, ale bez logowania nie dodasz projektu ani nie zagłosujesz.",
@@ -102,12 +104,12 @@ const privacy: Section[] = [
   ],
   [
     "Dostawcy i przekazywanie danych",
-    "Korzystamy z usług Vercel (hosting), Neon (baza danych), Cloudflare (grafiki) oraz Google i GitHub (logowanie). Jeśli włączysz automatyczny zrzut strony, serwis thum.io otrzyma domenę i ścieżkę Twojego projektu. Część dostawców może przetwarzać dane poza Europejskim Obszarem Gospodarczym, na podstawie mechanizmów przewidzianych w RODO.",
-    "Nie sprzedajemy danych, nie wysyłamy reklam i nie używamy zewnętrznej analityki.",
+    "Korzystamy z usług Vercel (hosting), Neon (baza danych), Cloudflare (grafiki) oraz Google i GitHub (logowanie), a za Twoją zgodą także Google Analytics (statystyki odwiedzin). Jeśli włączysz automatyczny zrzut strony, serwis thum.io otrzyma domenę i ścieżkę Twojego projektu. Część dostawców może przetwarzać dane poza Europejskim Obszarem Gospodarczym, na podstawie mechanizmów przewidzianych w RODO.",
+    "Nie sprzedajemy danych i nie wysyłamy reklam.",
   ],
   [
     "Ciasteczka i pamięć przeglądarki",
-    "Używamy ciasteczek potrzebnych do logowania i bezpieczeństwa. Pamięć przeglądarki zachowuje położenie na liście projektów i zapobiega podwójnemu liczeniu wejść. Miniaplikacje mogą zapisywać w niej ustawienia i wpisane teksty. Nie używamy ciasteczek reklamowych ani analitycznych.",
+    "Używamy ciasteczek potrzebnych do logowania i bezpieczeństwa. Pamięć przeglądarki zachowuje położenie na liście projektów i zapobiega podwójnemu liczeniu wejść. Miniaplikacje mogą zapisywać w niej ustawienia i wpisane teksty. Ciasteczka analityczne Google Analytics (_ga) zapisujemy tylko po Twojej zgodzie, na okres do 2 lat. Swój wybór zmienisz przyciskiem „Ustawienia cookies” w stopce. Nie używamy ciasteczek reklamowych.",
   ],
   [
     "Jak długo przechowujemy dane",

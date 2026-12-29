@@ -50,6 +50,7 @@ import { Editor, Account, Play } from "./forms";
 import dynamic from "next/dynamic";
 import { hit } from "./track";
 import { Legal } from "./legal";
+import { CookieSettings } from "./analytics";
 import { Providers } from "./providers";
 import type { Summary } from "../lib/stats";
 // Panel pobieramy tylko wtedy, gdy ktoś faktycznie go otwiera.
@@ -952,6 +953,7 @@ export default function Site({
         <Link href="/regulamin">Regulamin</Link>
         <Link href="/prywatnosc">Prywatność</Link>
         <Link href="/kontakt">Kontakt</Link>
+        <CookieSettings />
       </footer>
       <Dialog.Root open={!!modal} onOpenChange={(v) => !v && show("")}>
         <Dialog.Portal>
